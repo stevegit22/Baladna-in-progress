@@ -48,10 +48,10 @@ function applyLanguage(lang){
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   let node;
   while((node=walker.nextNode())){
-    const original=node.nodeValue.trim();
+    if(node._baladnaOriginal===undefined) node._baladnaOriginal=node.nodeValue;
+    const original=node._baladnaOriginal.trim();
     if(!original) continue;
-    if(lang==='ar' && translations[original]) node.nodeValue=node.nodeValue.replace(original,translations[original]);
-    else if(lang==='en' && node.parentElement && node.parentElement.dataset.originalText) node.nodeValue=node.parentElement.dataset.originalText;
+    node.nodeValue=lang==='ar' && translations[original] ? node._baladnaOriginal.replace(original,translations[original]) : node._baladnaOriginal;
   }
   document.documentElement.lang=lang;
   document.documentElement.dir=lang==='ar'?'rtl':'ltr';
